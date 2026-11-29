@@ -21,7 +21,7 @@ Keyboard: **Ctrl+1/2/3** (⌘1/2/3 on Mac) switch screens, **Ctrl+,** (⌘,) ope
 
 ## Install
 
-Download the latest version from the [Releases page](https://github.com/joy-deb-nath/TubeGrab/releases).
+Download from the [TubeGrab website](https://tubegrab-snowy.vercel.app) or the [Releases page](https://github.com/joy-deb-nath/TubeGrab/releases). The macOS version is coming soon.
 
 | Platform | File |
 | --- | --- |
