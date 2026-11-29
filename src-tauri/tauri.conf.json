@@ -1,0 +1,73 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "TubeGrab",
+  "version": "1.0.0",
+  "identifier": "io.github.joy-deb-nath.tubegrab",
+  "build": {
+    "beforeDevCommand": "npm run dev",
+    "devUrl": "http://localhost:1420",
+    "beforeBuildCommand": "npm run build",
+    "frontendDist": "../dist"
+  },
+  "app": {
+    "withGlobalTauri": false,
+    "windows": [
+      {
+        "label": "main",
+        "title": "TubeGrab",
+        "width": 1120,
+        "height": 740,
+        "minWidth": 820,
+        "minHeight": 560,
+        "center": true,
+        "decorations": false,
+        "shadow": true,
+        "dragDropEnabled": false,
+        "backgroundColor": "#0e0f13"
+      }
+    ],
+    "security": {
+      "csp": "default-src 'self'; img-src 'self' data: https://i.ytimg.com https://*.ytimg.com https://*.ggpht.com https://*.googleusercontent.com; style-src 'self' 'unsafe-inline'; connect-src ipc: http://ipc.localhost"
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": "all",
+    "publisher": "Joy Deb Nath",
+    "copyright": "Copyright © 2026 Joy Deb Nath. MIT License.",
+    "homepage": "https://github.com/joy-deb-nath/TubeGrab",
+    "license": "MIT",
+    "licenseFile": "../LICENSE",
+    "category": "Video",
+    "shortDescription": "A fast, lightweight video downloader powered by yt-dlp",
+    "longDescription": "TubeGrab is a free, open-source desktop app for downloading videos and audio from YouTube and the other sites yt-dlp supports. It uses your own copies of yt-dlp, FFmpeg and Deno, and helps you install and update them.",
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.icns",
+      "icons/icon.ico"
+    ],
+    "windows": {
+      "webviewInstallMode": {
+        "type": "downloadBootstrapper"
+      },
+      "nsis": {
+        "installMode": "currentUser"
+      }
+    },
+    "macOS": {
+      "minimumSystemVersion": "11.0",
+      "signingIdentity": "-"
+    }
+  },
+  "plugins": {
+    "deep-link": {
+      "desktop": {
+        "schemes": [
+          "tubegrab"
+        ]
+      }
+    }
+  }
+}

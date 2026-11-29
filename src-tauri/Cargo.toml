@@ -1,0 +1,35 @@
+[package]
+name = "tubegrab"
+version = "1.0.0"
+description = "A fast, lightweight video downloader powered by yt-dlp"
+authors = ["Joy Deb Nath"]
+license = "MIT"
+repository = "https://github.com/joy-deb-nath/TubeGrab"
+edition = "2021"
+
+[lib]
+name = "tubegrab_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+tauri-plugin-dialog = "2"
+tauri-plugin-opener = "2"
+tauri-plugin-deep-link = "2"
+tauri-plugin-single-instance = { version = "2", features = ["deep-link"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tokio = { version = "1", features = ["process", "io-util", "sync", "time", "macros"] }
+
+[profile.release]
+codegen-units = 1
+lto = true
+opt-level = 3
+panic = "abort"
+strip = true
+
+[dev-dependencies]
+tokio = { version = "1", features = ["rt-multi-thread", "macros"] }

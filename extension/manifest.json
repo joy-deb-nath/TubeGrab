@@ -1,0 +1,34 @@
+{
+  "manifest_version": 3,
+  "name": "TubeGrab Connector",
+  "version": "0.1.0",
+  "description": "Send the current video to the TubeGrab desktop app.",
+  "permissions": [
+    "contextMenus",
+    "activeTab"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "Open in TubeGrab",
+    "default_icon": {
+      "32": "icons/32.png",
+      "48": "icons/48.png",
+      "128": "icons/128.png"
+    }
+  },
+  "icons": {
+    "32": "icons/32.png",
+    "48": "icons/48.png",
+    "128": "icons/128.png"
+  },
+  "commands": {
+    "_execute_action": {
+      "suggested_key": {
+        "default": "Alt+Shift+D"
+      }
+    }
+  },
+  "homepage_url": "https://github.com/joy-deb-nath/TubeGrab"
+}
