@@ -6,6 +6,12 @@ on:
   push:
     tags: ["v*"]
   workflow_dispatch:
+    inputs:
+      platforms:
+        description: "Which installers to build (use one platform to add it to an existing release without replacing the other's files)"
+        type: choice
+        options: [all, macos, windows]
+        default: all
 
 permissions:
   contents: write
@@ -15,14 +21,11 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        include:
-          - platform: windows-latest
-            args: ""
-            rust_targets: ""
-          - platform: macos-latest
-            # One .dmg that runs natively on Apple Silicon and Intel.
-            args: "--target universal-apple-darwin"
-            rust_targets: "aarch64-apple-darwin,x86_64-apple-darwin"
+        platform: [windows-latest, macos-latest]
+        # A manual run can skip a platform. Tag pushes have no inputs, so nothing is excluded.
+        exclude:
+          - platform: ${{ inputs.platforms == 'macos' && 'windows-latest' || 'none' }}
+          - platform: ${{ inputs.platforms == 'windows' && 'macos-latest' || 'none' }}
     runs-on: ${{ matrix.platform }}
     steps:
       - uses: actions/checkout@v4
@@ -34,7 +37,8 @@ jobs:
 
       - uses: dtolnay/rust-toolchain@stable
         with:
-          targets: ${{ matrix.rust_targets }}
+          # macOS builds one universal .dmg that runs natively on Apple Silicon and Intel.
+          targets: ${{ matrix.platform == 'macos-latest' && 'aarch64-apple-darwin,x86_64-apple-darwin' || '' }}
 
       - uses: swatinem/rust-cache@v2
         with:
@@ -75,4 +79,4 @@ jobs:
             On first launch TubeGrab walks you through installing yt-dlp, FFmpeg and Deno.
           releaseDraft: true
           prerelease: false
-          args: ${{ matrix.args }}
+          args: ${{ matrix.platform == 'macos-latest' && '--target universal-apple-darwin' || '' }}
