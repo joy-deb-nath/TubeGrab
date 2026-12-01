@@ -21,12 +21,12 @@ Keyboard: **Ctrl+1/2/3** (⌘1/2/3 on Mac) switch screens, **Ctrl+,** (⌘,) ope
 
 ## Install
 
-Download from the [TubeGrab website](https://tubegrab-snowy.vercel.app) or the [Releases page](https://github.com/joy-deb-nath/TubeGrab/releases). The macOS version is coming soon.
+Download from the [TubeGrab website](https://tubegrab-snowy.vercel.app) or the [Releases page](https://github.com/joy-deb-nath/TubeGrab/releases).
 
 | Platform | File |
 | --- | --- |
 | Windows 10/11 | `TubeGrab_x.y.z_x64-setup.exe` (per-user install, no admin needed) or `.msi` |
-| macOS 11+ (Apple Silicon and Intel) | `TubeGrab_x.y.z_universal.dmg` |
+| macOS 11+ (Apple Silicon and Intel) | `TubeGrab_x.y.z_universal.dmg` (open it and drag TubeGrab to Applications) |
 
 **First launch.** TubeGrab opens a setup screen showing the tools it needs and installs any that are missing:
 
