@@ -21,11 +21,11 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        platform: [windows-latest, macos-latest]
+        platform: [blacksmith-4vcpu-windows-2025, blacksmith-6vcpu-macos-26]
         # A manual run can skip a platform. Tag pushes have no inputs, so nothing is excluded.
         exclude:
-          - platform: ${{ inputs.platforms == 'macos' && 'windows-latest' || 'none' }}
-          - platform: ${{ inputs.platforms == 'windows' && 'macos-latest' || 'none' }}
+          - platform: ${{ inputs.platforms == 'macos' && 'blacksmith-4vcpu-windows-2025' || 'none' }}
+          - platform: ${{ inputs.platforms == 'windows' && 'blacksmith-6vcpu-macos-26' || 'none' }}
     runs-on: ${{ matrix.platform }}
     steps:
       - uses: actions/checkout@v4
