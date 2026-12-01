@@ -801,6 +801,7 @@ mod tests {
     }
 
     #[test]
+    #[cfg(windows)] // winget and scoop paths only exist on Windows
     fn winget_paths() {
         let p = Path::new(r"C:\Users\a\AppData\Local\Microsoft\WinGet\Packages\DenoLand.Deno_Microsoft.Winget.Source_8wekyb3d8bbwe\deno.exe");
         assert_eq!(winget_id(p).as_deref(), Some("DenoLand.Deno"));
